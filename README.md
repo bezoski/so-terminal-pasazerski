@@ -104,8 +104,7 @@ przyjęto następujące założenia:
 
 3. **Dyspozytor** – rolę dyspozytora pełni proces Dyrektora portu. Dyrektor
    informuje kapitana o gotowości przyjęcia pasażerów na pokład oraz może
-   wydać polecenie wcześniejszego odlotu (sygnał inny niż sygnały
-   zamknięcia gate i zamknięcia odprawy).
+   wydać polecenie wcześniejszego odlotu (osobnym sygnałem).
 
 4. **Odprawa biletowo-bagażowa** – odbywa się w kioskach samoobsługowych
    w hali odlotów: pasażer sam porównuje masę swojego bagażu z limitem Mi
@@ -113,8 +112,8 @@ przyjęto następujące założenia:
    terminala i kończy działanie. Po sygnale 2 odprawa jest zamknięta.
 
 5. **Dane pasażera** – każdy pasażer odlatujący otrzymuje losowo: kierunek
-   lotu (1–5), płeć, masę bagażu podręcznego oraz status VIP (z niewielkim
-   prawdopodobieństwem podawanym jako parametr).
+   lotu (1–5), płeć, masę bagażu podręcznego oraz to, czy jest VIP-em
+   (szansę na to podaje się jako parametr).
 
 6. **Frustracja w kolejce do kontroli bezpieczeństwa** – każdy pasażer
    w kolejce ma licznik osób, które go wyprzedziły. Gdy licznik osiągnie
@@ -127,9 +126,9 @@ przyjęto następujące założenia:
    swój kierunek. Jeżeli przy gate nie ma dostępnego samolotu, pasażerowie
    czekają w strefie Gate.
 
-8. **Czas symulacji** – czasy z treści (np. T = pół godziny) są przeskalowane:
-   jedna minuta czasu symulacji odpowiada krótkiemu odcinkowi czasu
-   rzeczywistego (np. 100 ms), aby symulację dało się obserwować i testować.
+8. **Czas symulacji** – czasy z treści (np. T = pół godziny) są skrócone:
+   minuta w symulacji trwa np. 100 ms, żeby nie trzeba było czekać
+   godzinami na wynik.
 
 9. **Zakończenie symulacji:**
    - normalne – po obsłużeniu wszystkich pasażerów (liczba pasażerów
@@ -139,10 +138,8 @@ przyjęto następujące założenia:
      przeszli;
    - awaryjne (Ctrl+C / SIGINT) – wszystkie procesy kończą działanie.
 
-   W każdym przypadku po zakończeniu symulacji usuwane są wszystkie
-   utworzone przez program semafory, segmenty pamięci dzielonej, kolejki
-   komunikatów i łącza nazwane, tak aby w systemie nie pozostały żadne
-   zasoby po symulacji.
+     Niezależnie od sposobu zakończenia program usuwa wszystkie utworzone
+     semafory, segmenty pamięci dzielonej, kolejki komunikatów i łącza nazwane.
 
 10. **Logi** – choć treść tematu tego nie wymaga, przebieg symulacji jest
     zapisywany do pliku tekstowego: każdy proces dopisuje do wspólnego pliku
