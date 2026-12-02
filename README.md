@@ -1,6 +1,8 @@
 # Temat 17 – Terminal pasażerski
 
-Projekt z przedmiotu Systemy operacyjne, studia stacjonarne 2026/2027.
+- **Autor:** Rafał Buczkowski, nr albumu 158128, grupa GP01
+- **Przedmiot:** Systemy operacyjne – projekt, studia stacjonarne 2026/2027
+- **Repozytorium:** https://github.com/bezoski/so-terminal-pasazerski
 
 ## 1. Opis projektu
 
