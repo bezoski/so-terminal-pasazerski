@@ -53,3 +53,13 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Skompilowane programy
+bin/
+
+# Pliki logów
+*.log
+
+# Pliki systemowe i edytora
+.DS_Store
+.vscode/
