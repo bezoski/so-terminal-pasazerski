@@ -7,13 +7,17 @@ CC     = gcc
 CFLAGS = -Wall -Wextra -std=gnu11 -Iinclude
 
 # Programy symulacji
-PROGRAMY = bin/dyrektor
+PROGRAMS = bin/director
 
-all: $(PROGRAMY)
+# Moduły wspólne dołączane do każdego programu
+COMMON_SRC = src/errors.c
+HEADERS    = $(wildcard include/*.h)
+
+all: $(PROGRAMS)
 
 # Kompilacja programu bin/X z pliku src/X.c
-bin/%: src/%.c include/wspolne.h | bin
-	$(CC) $(CFLAGS) -o $@ $<
+bin/%: src/%.c $(COMMON_SRC) $(HEADERS) | bin
+	$(CC) $(CFLAGS) -o $@ $< $(COMMON_SRC)
 
 bin:
 	mkdir -p bin

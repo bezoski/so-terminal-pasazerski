@@ -1,0 +1,18 @@
+/*
+ * common.h
+ *
+ * Wspólne stałe używane przez wszystkie programy symulacji
+ * terminala pasażerskiego (temat 17).
+ */
+
+#ifndef COMMON_H
+#define COMMON_H
+
+#define DIRECTIONS_COUNT     5 /* 5 destynacji */
+#define SCHENGEN_DIRECTIONS  3 /* 3 w strefie Schengen, 2 poza */
+#define SECURITY_STATIONS    3 /* stanowiska kontroli bezpieczeństwa */
+#define MAX_PER_STATION      2 /* maks. 2 osoby tej samej płci */
+#define MAX_LET_PASS         3 /* pasażer przepuszcza maks. 3 osoby */
+#define TERMINAL_ENTRANCES   2 /* przyloty: tylko 2 wejścia */
+
+#endif
