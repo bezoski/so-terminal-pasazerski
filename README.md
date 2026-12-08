@@ -285,3 +285,42 @@ niż system pozwala uruchomić jednemu użytkownikowi.
   Polecenie `ps` nie pokazuje żadnego z nich, a `ipcs` nie pokazuje
   pozostawionych semaforów, segmentów pamięci dzielonej ani kolejek
   komunikatów.
+
+## 6. Struktura projektu
+
+```
+so-terminal-pasazerski/
+├── include/          pliki nagłówkowe
+│   ├── common.h      stałe wspólne dla wszystkich programów
+│   └── errors.h      obsługa błędów
+├── src/              pliki źródłowe
+│   ├── director.c    proces główny – Dyrektor portu
+│   └── errors.c      obsługa błędów
+├── Makefile
+└── README.md
+```
+
+Skompilowane programy trafiają do katalogu `bin/`, który nie jest częścią
+repozytorium.
+
+## 7. Kompilacja i uruchomienie
+
+Wymagania: system Linux, kompilator `gcc`, program `make`.
+
+Kompilacja wszystkich programów:
+
+```
+make
+```
+
+Uruchomienie symulacji:
+
+```
+./bin/director
+```
+
+Usunięcie skompilowanych programów:
+
+```
+make clean
+```
