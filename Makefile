@@ -10,7 +10,7 @@ CFLAGS = -Wall -Wextra -std=gnu11 -Iinclude
 PROGRAMS = bin/director
 
 # Moduły wspólne dołączane do każdego programu
-COMMON_SRC = src/errors.c
+COMMON_SRC = src/errors.c src/log.c
 HEADERS    = $(wildcard include/*.h)
 
 all: $(PROGRAMS)

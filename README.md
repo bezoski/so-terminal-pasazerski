@@ -292,12 +292,12 @@ niż system pozwala uruchomić jednemu użytkownikowi.
 so-terminal-pasazerski/
 ├── include/          pliki nagłówkowe
 │   ├── common.h      stałe wspólne dla wszystkich programów
-│   └── errors.h      obsługa błędów
+│   ├── errors.h      obsługa błędów
+│   └── log.h         komunikaty symulacji
 ├── src/              pliki źródłowe
 │   ├── director.c    proces główny – Dyrektor portu
-│   └── errors.c      obsługa błędów
-├── Makefile
-└── README.md
+│   ├── errors.c      obsługa błędów
+│   └── log.c         komunikaty symulacji
 ```
 
 Skompilowane programy trafiają do katalogu `bin/`, który nie jest częścią
