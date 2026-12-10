@@ -298,6 +298,8 @@ so-terminal-pasazerski/
 │   ├── director.c    proces główny – Dyrektor portu
 │   ├── errors.c      obsługa błędów
 │   └── log.c         komunikaty symulacji
+├── Makefile
+└── README.md
 ```
 
 Skompilowane programy trafiają do katalogu `bin/`, który nie jest częścią
@@ -316,11 +318,11 @@ make
 Uruchomienie symulacji:
 
 ```
-./bin/director
+./bin/director <liczba_pasazerow>
 ```
 
-Usunięcie skompilowanych programów:
+gdzie `liczba_pasazerow` to liczba całkowita z zakresu 1–1000, np.:
 
 ```
-make clean
+./bin/director 100
 ```

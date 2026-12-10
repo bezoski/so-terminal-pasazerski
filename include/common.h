@@ -14,5 +14,6 @@
 #define MAX_PER_STATION      2 /* maks. 2 osoby tej samej płci */
 #define MAX_LET_PASS         3 /* pasażer przepuszcza maks. 3 osoby */
 #define TERMINAL_ENTRANCES   2 /* przyloty: tylko 2 wejścia */
+#define MAX_PASSENGERS       1000 /* górny limit liczby pasażerów */
 
 #endif
