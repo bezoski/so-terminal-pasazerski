@@ -297,7 +297,8 @@ so-terminal-pasazerski/
 ├── src/              pliki źródłowe
 │   ├── director.c    proces główny – Dyrektor portu
 │   ├── errors.c      obsługa błędów
-│   └── log.c         komunikaty symulacji
+│   ├── log.c         komunikaty symulacji
+│   └── passenger.c   proces pasażera odlatującego
 ├── Makefile
 └── README.md
 ```
