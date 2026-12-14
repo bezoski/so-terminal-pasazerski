@@ -74,10 +74,14 @@ int main(int argc, char *argv[])
     snprintf(text, sizeof(text), "liczba pasazerow: %d", passengers);
     log_message(COLOR_GREEN, ROLE_NAME, text);
 
-    start_passenger();
+    for (int i = 0; i < passengers; i++)
+        start_passenger();
 
-    if (wait(NULL) == -1)
-        fatal_error("wait");
+    /* Oczekiwanie na zakończenie wszystkich pasażerów */
+    for (int i = 0; i < passengers; i++) {
+        if (wait(NULL) == -1)
+            fatal_error("wait");
+    }
 
     log_message(COLOR_GREEN, ROLE_NAME, "koniec symulacji");
 
