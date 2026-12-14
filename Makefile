@@ -7,7 +7,7 @@ CC     = gcc
 CFLAGS = -Wall -Wextra -std=gnu11 -Iinclude
 
 # Programy symulacji
-PROGRAMS = bin/director
+PROGRAMS = bin/director bin/passenger
 
 # Moduły wspólne dołączane do każdego programu
 COMMON_SRC = src/errors.c src/log.c
