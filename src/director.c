@@ -7,8 +7,11 @@
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 #include "common.h"
+#include "errors.h"
 #include "log.h"
 
 /* Nazwa roli wypisywana w komunikatach */
@@ -36,6 +39,20 @@ static int parse_int(const char *str, int min, int max, int *value)
     return 0;
 }
 
+/* Tworzy proces potomny i uruchamia w nim program pasażera. */
+static void start_passenger(void)
+{
+    pid_t pid = fork();
+
+    if (pid == -1)
+        fatal_error("fork");
+    
+    if (pid == 0) {
+        execl("./bin/passenger", "passenger", NULL);
+        fatal_error("execl");
+    }
+}
+
 int main(int argc, char *argv[])
 {
     int passengers;
@@ -56,6 +73,11 @@ int main(int argc, char *argv[])
 
     snprintf(text, sizeof(text), "liczba pasazerow: %d", passengers);
     log_message(COLOR_GREEN, ROLE_NAME, text);
+
+    start_passenger();
+
+    if (wait(NULL) == -1)
+        fatal_error("wait");
 
     log_message(COLOR_GREEN, ROLE_NAME, "koniec symulacji");
 
