@@ -13,6 +13,7 @@
 #include "common.h"
 #include "errors.h"
 #include "log.h"
+#include "params.h"
 
 /* Nazwa roli wypisywana w komunikatach */
 #define ROLE_NAME "DYREKTOR"
@@ -53,32 +54,50 @@ static void start_passenger(void)
     }
 }
 
+/* Wypisuje parametry symulacji. */
+static void print_params(const Params *params)
+{
+    char text[100];
+
+    snprintf(text, sizeof(text), "pasazerowie: %d, K: %d, T: %d min, VIP: %d%%",
+             params->passengers, params->stairs_capacity,
+             params->departure_time, params->vip_chance);
+    log_message(COLOR_GREEN, ROLE_NAME, text);
+
+    for (int i = 0; i < DIRECTIONS_COUNT; i++) {
+        snprintf(text, sizeof(text),
+                 "kierunek %d: P: %d, M: %d kg, S: %d, Ti: %d min", i + 1,
+                 params->plane_capacity[i], params->baggage_limit[i],
+                 params->planes_count[i], params->return_time[i]);
+        log_message(COLOR_GREEN, ROLE_NAME, text);
+    }
+}
+
 int main(int argc, char *argv[])
 {
-    int passengers;
-    char text[100];
+    Params params;
 
     if (argc != 2) {
         fprintf(stderr, "Uzycie: %s <liczba_pasazerow>\n", argv[0]);
         return EXIT_FAILURE;
     }
 
-    if (parse_int(argv[1], 1, MAX_PASSENGERS, &passengers) == -1) {
+    set_default_params(&params);
+
+    if (parse_int(argv[1], 1, MAX_PASSENGERS, &params.passengers) == -1) {
         fprintf(stderr, "Blad: liczba pasazerow musi byc liczba calkowita "
                         "z zakresu 1-%d\n", MAX_PASSENGERS);
         return EXIT_FAILURE;
     }
 
     log_message(COLOR_GREEN, ROLE_NAME, "start symulacji");
+    print_params(&params);
 
-    snprintf(text, sizeof(text), "liczba pasazerow: %d", passengers);
-    log_message(COLOR_GREEN, ROLE_NAME, text);
-
-    for (int i = 0; i < passengers; i++)
+    for (int i = 0; i < params.passengers; i++)
         start_passenger();
 
     /* Oczekiwanie na zakończenie wszystkich pasażerów */
-    for (int i = 0; i < passengers; i++) {
+    for (int i = 0; i < params.passengers; i++) {
         if (wait(NULL) == -1)
             fatal_error("wait");
     }
