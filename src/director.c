@@ -77,12 +77,15 @@ int main(int argc, char *argv[])
 {
     Params params;
 
-    if (argc != 2) {
-        fprintf(stderr, "Uzycie: %s <liczba_pasazerow>\n", argv[0]);
+    if (argc != 2 && argc != 3) {
+        fprintf(stderr, "Uzycie: %s <liczba_pasazerow> [plik_parametrow]\n", argv[0]);
         return EXIT_FAILURE;
     }
 
     set_default_params(&params);
+
+    if (argc == 3 && load_params_file(argv[2], &params) == -1)
+        return EXIT_FAILURE;
 
     if (parse_int(argv[1], 1, MAX_PASSENGERS, &params.passengers) == -1) {
         fprintf(stderr, "Blad: liczba pasazerow musi byc liczba calkowita "

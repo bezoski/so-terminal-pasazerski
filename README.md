@@ -290,6 +290,8 @@ niż system pozwala uruchomić jednemu użytkownikowi.
 
 ```
 so-terminal-pasazerski/
+├── config/           pliki z parametrami do testów
+│   └── test1.txt     parametry testu 1
 ├── include/          pliki nagłówkowe
 │   ├── common.h      stałe wspólne dla wszystkich programów
 │   ├── errors.h      obsługa błędów
@@ -328,4 +330,20 @@ gdzie `liczba_pasazerow` to liczba całkowita z zakresu 1–1000, np.:
 
 ```
 ./bin/director 100
+```
+
+Opcjonalnie można podać plik z parametrami. Wartości z pliku zastępują
+domyślne, a parametry, których w nim nie ma, pozostają domyślne:
+
+```
+./bin/director 100 config/test1.txt
+```
+
+Format pliku: w każdej linii nazwa parametru i jego wartość. Dla parametrów
+zależnych od kierunku (P, M, S, Ti) podaje się 5 liczb, po jednej dla
+każdego kierunku. Linie zaczynające się od `#` są pomijane.
+
+```
+P 5 5 5 5 5
+K 2
 ```

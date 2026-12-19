@@ -24,4 +24,10 @@ typedef struct {
 /* Ustawia domyślne wartości parametrów. */
 void set_default_params(Params *params);
 
+/*
+ * Wczytuje parametry z pliku i nadpisuje nimi wartości w *params.
+ * Zwraca 0 albo -1, gdy pliku nie da się otworzyć lub ma błędny format.
+ */
+int load_params_file(const char *path, Params *params);
+
 #endif

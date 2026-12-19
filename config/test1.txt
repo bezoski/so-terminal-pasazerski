@@ -1,0 +1,3 @@
+# Test 1 - pojemnosc samolotu i schodow
+P 5 5 5 5 5
+K 2
