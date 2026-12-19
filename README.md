@@ -215,7 +215,7 @@ i kończy działanie, nie tworząc żadnych zasobów.
 | liczba pasażerów | liczba pasażerów odlatujących w symulacji      | liczba całkowita > 0            |
 | Pi               | pojemność samolotu dla kierunku i              | Pi > 0                          |
 | Mi               | dopuszczalna masa bagażu dla kierunku i        | Mi > 0                          |
-| Si               | liczba samolotów dla kierunku i                | Si > 0                          |
+| Si               | liczba samolotów dla kierunku i                | 0 < Si ≤ 10                     |
 | K                | pojemność schodów pasażerskich                 | 0 < K < Pi dla każdego kierunku |
 | T                | czas między odlotami                           | T > 0                           |
 | Ti               | czas powrotu samolotu z kierunku i             | Ti > 0                          |
@@ -290,14 +290,18 @@ niż system pozwala uruchomić jednemu użytkownikowi.
 
 ```
 so-terminal-pasazerski/
+├── config/           pliki z parametrami do testów
+│   └── test1.txt     parametry testu 1
 ├── include/          pliki nagłówkowe
 │   ├── common.h      stałe wspólne dla wszystkich programów
 │   ├── errors.h      obsługa błędów
-│   └── log.h         komunikaty symulacji
+│   ├── log.h         komunikaty symulacji
+│   └── params.h      parametry symulacji
 ├── src/              pliki źródłowe
 │   ├── director.c    proces główny – Dyrektor portu
 │   ├── errors.c      obsługa błędów
 │   ├── log.c         komunikaty symulacji
+│   ├── params.c      parametry symulacji
 │   └── passenger.c   proces pasażera odlatującego
 ├── Makefile
 └── README.md
@@ -326,4 +330,20 @@ gdzie `liczba_pasazerow` to liczba całkowita z zakresu 1–1000, np.:
 
 ```
 ./bin/director 100
+```
+
+Opcjonalnie można podać plik z parametrami. Wartości z pliku zastępują
+domyślne, a parametry, których w nim nie ma, pozostają domyślne:
+
+```
+./bin/director 100 config/test1.txt
+```
+
+Format pliku: w każdej linii nazwa parametru i jego wartość. Dla parametrów
+zależnych od kierunku (P, M, S, Ti) podaje się 5 liczb, po jednej dla
+każdego kierunku. Linie zaczynające się od `#` są pomijane.
+
+```
+P 5 5 5 5 5
+K 2
 ```
