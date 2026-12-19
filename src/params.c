@@ -8,6 +8,9 @@
 #include <string.h>
 #include "params.h"
 
+/* Górny limit pojemności, masy bagażu i czasów */
+#define MAX_VALUE 10000
+
 void set_default_params(Params *params)
 {
     Params defaults = {
@@ -99,4 +102,52 @@ int load_params_file(const char *path, Params *params)
 
     fclose(file);
     return result;
+}
+
+/* Sprawdza, czy wartość parametru mieści się w zakresie [min, max]. */
+static int check_range(const char *name, int value, int min, int max) 
+{
+    if (value < min || value > max) {
+        fprintf(stderr, "Blad: %s = %d, dozwolony zakres %d-%d\n",
+                name, value, min, max);
+        return -1;
+    }
+    return 0;
+}
+
+int validate_params(const Params *params)
+{
+    char name[10];
+
+    if (check_range("K", params->stairs_capacity, 1, MAX_VALUE) == -1 ||
+        check_range("T", params->departure_time, 1, MAX_VALUE) == -1 ||
+        check_range("VIP", params->vip_chance, 0, 100) == -1)
+        return -1;
+
+    for (int i = 0; i < DIRECTIONS_COUNT; i++) {
+        snprintf(name, sizeof(name), "P%d", i + 1);
+        if (check_range(name, params->plane_capacity[i], 1, MAX_VALUE) == -1)
+            return -1;
+
+        snprintf(name, sizeof(name), "M%d", i + 1);
+        if (check_range(name, params->baggage_limit[i], 1, MAX_VALUE) == -1)
+            return -1;
+
+        snprintf(name, sizeof(name), "S%d", i + 1);
+        if (check_range(name, params->planes_count[i], 1, MAX_PLANES) == -1)
+            return -1;
+
+        snprintf(name, sizeof(name), "Ti%d", i + 1);
+        if (check_range(name, params->return_time[i], 1, MAX_VALUE) == -1)
+            return -1;
+
+        if (params->stairs_capacity >= params->plane_capacity[i]) {
+            fprintf(stderr, "Blad: K = %d musi byc mniejsze od P%d = %d\n",
+                    params->stairs_capacity, i + 1,
+                    params->plane_capacity[i]);
+            return -1;
+        }
+    }
+
+    return 0;
 }

@@ -215,7 +215,7 @@ i kończy działanie, nie tworząc żadnych zasobów.
 | liczba pasażerów | liczba pasażerów odlatujących w symulacji      | liczba całkowita > 0            |
 | Pi               | pojemność samolotu dla kierunku i              | Pi > 0                          |
 | Mi               | dopuszczalna masa bagażu dla kierunku i        | Mi > 0                          |
-| Si               | liczba samolotów dla kierunku i                | Si > 0                          |
+| Si               | liczba samolotów dla kierunku i                | 0 < Si ≤ 10                     |
 | K                | pojemność schodów pasażerskich                 | 0 < K < Pi dla każdego kierunku |
 | T                | czas między odlotami                           | T > 0                           |
 | Ti               | czas powrotu samolotu z kierunku i             | Ti > 0                          |

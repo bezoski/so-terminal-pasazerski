@@ -93,6 +93,9 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
+    if (validate_params(&params) == -1)
+        return EXIT_FAILURE;
+
     log_message(COLOR_GREEN, ROLE_NAME, "start symulacji");
     print_params(&params);
 

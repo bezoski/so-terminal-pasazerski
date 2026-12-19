@@ -30,4 +30,10 @@ void set_default_params(Params *params);
  */
 int load_params_file(const char *path, Params *params);
 
+/*
+ * Sprawdza poprawność parametrów. Przy błędzie wypisuje komunikat
+ * i zwraca -1, w przeciwnym razie zwraca 0.
+ */
+int validate_params(const Params *params);
+
 #endif
