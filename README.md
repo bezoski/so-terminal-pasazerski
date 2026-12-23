@@ -296,13 +296,15 @@ so-terminal-pasazerski/
 │   ├── common.h      stałe wspólne dla wszystkich programów
 │   ├── errors.h      obsługa błędów
 │   ├── log.h         komunikaty symulacji
-│   └── params.h      parametry symulacji
+│   ├── params.h      parametry symulacji
+│   └── semaphores.h  zestaw semaforów
 ├── src/              pliki źródłowe
 │   ├── director.c    proces główny – Dyrektor portu
 │   ├── errors.c      obsługa błędów
 │   ├── log.c         komunikaty symulacji
 │   ├── params.c      parametry symulacji
-│   └── passenger.c   proces pasażera odlatującego
+│   ├── passenger.c   proces pasażera odlatującego
+│   └── semaphores.c  zestaw semaforów
 ├── Makefile
 └── README.md
 ```

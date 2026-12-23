@@ -14,6 +14,7 @@
 #include "errors.h"
 #include "log.h"
 #include "params.h"
+#include "semaphores.h"
 
 /* Nazwa roli wypisywana w komunikatach */
 #define ROLE_NAME "DYREKTOR"
@@ -76,6 +77,7 @@ static void print_params(const Params *params)
 int main(int argc, char *argv[])
 {
     Params params;
+    int sem_id;
 
     if (argc != 2 && argc != 3) {
         fprintf(stderr, "Uzycie: %s <liczba_pasazerow> [plik_parametrow]\n", argv[0]);
@@ -99,6 +101,9 @@ int main(int argc, char *argv[])
     log_message(COLOR_GREEN, ROLE_NAME, "start symulacji");
     print_params(&params);
 
+    sem_id = create_semaphores();
+    log_message(COLOR_GREEN, ROLE_NAME, "utworzono semafory");
+
     for (int i = 0; i < params.passengers; i++)
         start_passenger();
 
@@ -108,6 +113,9 @@ int main(int argc, char *argv[])
             fatal_error("wait");
     }
 
+    remove_semaphores(sem_id);
+    log_message(COLOR_GREEN, ROLE_NAME, "usunieto semafory");
+    
     log_message(COLOR_GREEN, ROLE_NAME, "koniec symulacji");
 
     return 0;
