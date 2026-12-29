@@ -14,6 +14,7 @@
 #include "errors.h"
 #include "log.h"
 #include "params.h"
+#include "semaphores.h"
 
 /* Nazwa roli wypisywana w komunikatach */
 #define ROLE_NAME "DYREKTOR"
@@ -40,18 +41,25 @@ static int parse_int(const char *str, int min, int max, int *value)
     return 0;
 }
 
-/* Tworzy proces potomny i uruchamia w nim program pasażera. */
-static void start_passenger(void)
+/*
+ * Tworzy proces potomny i uruchamia w nim program pasażera.
+ * Zwraca 0 albo -1, gdy nie udało się utworzyć procesu.
+ */
+static int start_passenger(void)
 {
     pid_t pid = fork();
 
-    if (pid == -1)
-        fatal_error("fork");
+    if (pid == -1) {
+        perror("fork");
+        return -1;
+    }
     
     if (pid == 0) {
         execl("./bin/passenger", "passenger", NULL);
         fatal_error("execl");
     }
+
+    return 0;
 }
 
 /* Wypisuje parametry symulacji. */
@@ -76,6 +84,9 @@ static void print_params(const Params *params)
 int main(int argc, char *argv[])
 {
     Params params;
+    int sem_id;
+    int started = 0;
+    int result = EXIT_SUCCESS;
 
     if (argc != 2 && argc != 3) {
         fprintf(stderr, "Uzycie: %s <liczba_pasazerow> [plik_parametrow]\n", argv[0]);
@@ -99,16 +110,30 @@ int main(int argc, char *argv[])
     log_message(COLOR_GREEN, ROLE_NAME, "start symulacji");
     print_params(&params);
 
-    for (int i = 0; i < params.passengers; i++)
-        start_passenger();
+    sem_id = create_semaphores();
+    log_message(COLOR_GREEN, ROLE_NAME, "utworzono semafory");
 
-    /* Oczekiwanie na zakończenie wszystkich pasażerów */
-    for (int i = 0; i < params.passengers; i++) {
-        if (wait(NULL) == -1)
-            fatal_error("wait");
+    while (started < params.passengers) {
+        if (start_passenger() == -1) {
+            result = EXIT_FAILURE;
+            break;
+        }
+        started++;
     }
 
+    /* Oczekiwanie na zakończenie uruchomionych pasażerów */
+    for (int i = 0; i < started; i++) {
+        if (wait(NULL) == -1) {
+            perror("wait");
+            result = EXIT_FAILURE;
+            break;
+        }
+    }
+
+    remove_semaphores(sem_id);
+    log_message(COLOR_GREEN, ROLE_NAME, "usunieto semafory");
+    
     log_message(COLOR_GREEN, ROLE_NAME, "koniec symulacji");
 
-    return 0;
+    return result;
 }
