@@ -90,6 +90,7 @@ int main(int argc, char *argv[])
     int result = EXIT_SUCCESS;
     TerminalState *state;
     int shm_id;
+    char text[100];
 
     if (argc != 2 && argc != 3) {
         fprintf(stderr, "Uzycie: %s <liczba_pasazerow> [plik_parametrow]\n", argv[0]);
@@ -149,6 +150,9 @@ int main(int argc, char *argv[])
             break;
         }
     }
+    
+    snprintf(text, sizeof(text), "do terminala weszlo pasazerow: %d", state->entered_passengers);
+    log_message(COLOR_GREEN, ROLE_NAME, text);
     
     detach_shared_memory(state);
     remove_shared_memory(shm_id);
