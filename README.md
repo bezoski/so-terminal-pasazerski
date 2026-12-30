@@ -297,14 +297,16 @@ so-terminal-pasazerski/
 │   ├── errors.h      obsługa błędów
 │   ├── log.h         komunikaty symulacji
 │   ├── params.h      parametry symulacji
-│   └── semaphores.h  zestaw semaforów
+│   ├── semaphores.h  zestaw semaforów
+│   └── shared_memory.h  pamięć dzielona ze stanem terminala
 ├── src/              pliki źródłowe
 │   ├── director.c    proces główny – Dyrektor portu
 │   ├── errors.c      obsługa błędów
 │   ├── log.c         komunikaty symulacji
 │   ├── params.c      parametry symulacji
 │   ├── passenger.c   proces pasażera odlatującego
-│   └── semaphores.c  zestaw semaforów
+│   ├── semaphores.c  zestaw semaforów
+│   └── shared_memory.c  pamięć dzielona ze stanem terminala
 ├── Makefile
 └── README.md
 ```

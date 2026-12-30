@@ -15,6 +15,7 @@
 #include "log.h"
 #include "params.h"
 #include "semaphores.h"
+#include "shared_memory.h"
 
 /* Nazwa roli wypisywana w komunikatach */
 #define ROLE_NAME "DYREKTOR"
@@ -87,6 +88,8 @@ int main(int argc, char *argv[])
     int sem_id;
     int started = 0;
     int result = EXIT_SUCCESS;
+    TerminalState *state;
+    int shm_id;
 
     if (argc != 2 && argc != 3) {
         fprintf(stderr, "Uzycie: %s <liczba_pasazerow> [plik_parametrow]\n", argv[0]);
@@ -113,6 +116,23 @@ int main(int argc, char *argv[])
     sem_id = create_semaphores();
     log_message(COLOR_GREEN, ROLE_NAME, "utworzono semafory");
 
+    shm_id = create_shared_memory();
+    if (shm_id == -1) {
+        remove_semaphores(sem_id);
+        return EXIT_FAILURE;
+    }
+
+    state = attach_shared_memory(shm_id);
+    if (state == NULL) {
+        remove_shared_memory(shm_id);
+        remove_semaphores(sem_id);
+        return EXIT_FAILURE;
+    }
+
+    state->params = params;
+    state->entered_passengers = 0;
+    log_message(COLOR_GREEN, ROLE_NAME, "utworzono pamiec dzielona");
+
     while (started < params.passengers) {
         if (start_passenger() == -1) {
             result = EXIT_FAILURE;
@@ -129,6 +149,10 @@ int main(int argc, char *argv[])
             break;
         }
     }
+    
+    detach_shared_memory(state);
+    remove_shared_memory(shm_id);
+    log_message(COLOR_GREEN, ROLE_NAME, "usunieto pamiec dzielona");
 
     remove_semaphores(sem_id);
     log_message(COLOR_GREEN, ROLE_NAME, "usunieto semafory");

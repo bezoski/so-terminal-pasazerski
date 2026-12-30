@@ -17,4 +17,7 @@
 #define MAX_PASSENGERS       1000 /* górny limit liczby pasażerów */
 #define MAX_PLANES           10   /* górny limit samolotów na kierunek */
 
+/* Znak identyfikujący projekt w funkcji ftok() */
+#define PROJECT_ID 'T'
+
 #endif

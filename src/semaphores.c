@@ -11,9 +11,7 @@
 
 #include "errors.h"
 #include "semaphores.h"
-
-/* Znak identyfikujący projekt w funkcji ftok() */
-#define PROJECT_ID 'T'
+#include "common.h"
 
 int create_semaphores(void)
 {
