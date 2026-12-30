@@ -14,6 +14,15 @@
 /* Tworzy zestaw semaforów i zwraca jego identyfikator. */
 int create_semaphores(void);
 
+/* Otwiera istniejący zestaw semaforów i zwraca jego identyfikator. */
+int open_semaphores(void);
+
+/* Zajmuje semafor; gdy jest zajęty, proces czeka. */
+void lock_semaphore(int sem_id, int sem_num);
+
+/* Zwalnia semafor. */
+void unlock_semaphore(int sem_id, int sem_num);
+
 /* Usuwa zestaw semaforów. */
 void remove_semaphores(int sem_id);
 
