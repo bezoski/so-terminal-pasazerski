@@ -22,4 +22,10 @@
  */
 void log_message(const char *color, const char *role, const char *text);
 
+/*
+ * Ustawia zestaw semaforów chroniący wypisywanie komunikatów.
+ * Wartość -1 oznacza wypisywanie bez semafora.
+ */
+void set_log_semaphores(int sem_id);
+
 #endif

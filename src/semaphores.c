@@ -29,6 +29,9 @@ int create_semaphores(void)
     if (semctl(sem_id, SEM_MUTEX, SETVAL, 1) == -1)
         fatal_error("semctl SETVAL");
 
+    if (semctl(sem_id, SEM_LOG, SETVAL, 1) == -1)
+        fatal_error("semctl SETVAL");
+
     return sem_id;
 }
 

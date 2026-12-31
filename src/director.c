@@ -115,6 +115,7 @@ int main(int argc, char *argv[])
     print_params(&params);
 
     sem_id = create_semaphores();
+    set_log_semaphores(sem_id);
     log_message(COLOR_GREEN, ROLE_NAME, "utworzono semafory");
 
     shm_id = create_shared_memory();
@@ -132,6 +133,9 @@ int main(int argc, char *argv[])
 
     state->params = params;
     state->entered_passengers = 0;
+    state->accepted_passengers = 0;
+    state->rejected_passengers = 0;
+
     log_message(COLOR_GREEN, ROLE_NAME, "utworzono pamiec dzielona");
 
     while (started < params.passengers) {
@@ -154,10 +158,14 @@ int main(int argc, char *argv[])
     snprintf(text, sizeof(text), "do terminala weszlo pasazerow: %d", state->entered_passengers);
     log_message(COLOR_GREEN, ROLE_NAME, text);
     
+    snprintf(text, sizeof(text), "po odprawie: %d, wycofani: %d", state->accepted_passengers, state->rejected_passengers);
+    log_message(COLOR_GREEN, ROLE_NAME, text);
+
     detach_shared_memory(state);
     remove_shared_memory(shm_id);
     log_message(COLOR_GREEN, ROLE_NAME, "usunieto pamiec dzielona");
 
+    set_log_semaphores(-1);
     remove_semaphores(sem_id);
     log_message(COLOR_GREEN, ROLE_NAME, "usunieto semafory");
     
