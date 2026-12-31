@@ -13,6 +13,8 @@
 typedef struct {
     Params params;          /* parametry symulacji */
     int entered_passengers; /* liczba pasażerów, którzy weszli do terminala */
+    int accepted_passengers; /* liczba pasażerów po udanej odprawie */
+    int rejected_passengers; /* liczba pasażerów ze zbyt ciężkim bagażem */
 } TerminalState;
 
 /* Tworzy pamięć dzieloną. Zwraca jej identyfikator albo -1 przy błędzie. */
