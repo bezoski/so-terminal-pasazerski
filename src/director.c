@@ -115,6 +115,7 @@ int main(int argc, char *argv[])
     print_params(&params);
 
     sem_id = create_semaphores();
+    set_log_semaphores(sem_id);
     log_message(COLOR_GREEN, ROLE_NAME, "utworzono semafory");
 
     shm_id = create_shared_memory();
@@ -164,6 +165,7 @@ int main(int argc, char *argv[])
     remove_shared_memory(shm_id);
     log_message(COLOR_GREEN, ROLE_NAME, "usunieto pamiec dzielona");
 
+    set_log_semaphores(-1);
     remove_semaphores(sem_id);
     log_message(COLOR_GREEN, ROLE_NAME, "usunieto semafory");
     

@@ -68,6 +68,7 @@ int main(void)
     int shm_id;
 
     sem_id = open_semaphores();
+    set_log_semaphores(sem_id);
 
     shm_id = open_shared_memory();
     if (shm_id == -1)

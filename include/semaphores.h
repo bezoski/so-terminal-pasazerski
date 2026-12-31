@@ -9,7 +9,8 @@
 
 /* Numery semaforów w zestawie */
 #define SEM_MUTEX  0 /* ochrona wspólnych danych */
-#define SEM_COUNT  1 /* liczba semaforów w zestawie */
+#define SEM_LOG    1 /* wypisywanie komunikatów */
+#define SEM_COUNT  2 /* liczba semaforów w zestawie */
 
 /* Tworzy zestaw semaforów i zwraca jego identyfikator. */
 int create_semaphores(void);
